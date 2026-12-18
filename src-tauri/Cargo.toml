@@ -1,0 +1,50 @@
+[package]
+name = "lan-file-share"
+description = "LAN File Share - portable P2P file sharing and folder sync for Windows LANs"
+version = "2.5.0"
+edition = "2021"
+license = "MIT"
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "sync", "time"] }
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio-util = "0.7"
+socket2 = { version = "0.6", features = ["all"] }
+local-ip-address = "0.6"
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+uuid = { version = "1", features = ["v4"] }
+walkdir = "2"
+notify = { version = "8", default-features = false }
+log = "0.4"
+env_logger = "0.11"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock"] }
+
+[features]
+# Embeds the built frontend (dist/) instead of loading devUrl.
+# The Tauri CLI enables it on `tauri build`; plain `cargo build --release`
+# MUST pass `--features custom-protocol` or the exe opens http://localhost:1420.
+custom-protocol = ["tauri/custom-protocol"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+# unwind (not abort): a panic in a background task must not kill the app.
+panic = "unwind"
+strip = true
+incremental = false
+
+# Fast-ish dev builds but optimized compression/hashing deps.
+[profile.dev.package."*"]
+opt-level = 2

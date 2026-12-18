@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-portable/
+src-tauri/target/
+src-tauri/gen/schemas/
+.env
+.lfs-sync/
+*.db
+*.db-wal
+*.db-shm
+*.log

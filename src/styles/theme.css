@@ -1,0 +1,289 @@
+/* LAN File Share — design tokens + base styles.
+   Dark by default (Fluent / Mica inspired), light via prefers-color-scheme. */
+
+:root {
+  --font: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'Cascadia Mono', 'Consolas', ui-monospace, monospace;
+
+  --bg: #0a0d13;
+  --bg-grad: radial-gradient(1200px 600px at 85% -10%, rgba(92, 120, 255, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(40, 200, 190, 0.07), transparent 60%);
+  --surface: #10141c;
+  --surface-2: #151a24;
+  --surface-3: #1b2130;
+  --hover: rgba(255, 255, 255, 0.045);
+  --active: rgba(109, 139, 255, 0.14);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.13);
+
+  --text: #e7eaf1;
+  --text-2: #b4bccb;
+  --text-dim: #7d879a;
+
+  --accent: #6d8bff;
+  --accent-strong: #5674ff;
+  --accent-2: #2fd3c4;
+  --accent-grad: linear-gradient(135deg, #6d8bff 0%, #8b6dff 50%, #2fd3c4 130%);
+  --accent-soft: rgba(109, 139, 255, 0.16);
+
+  --ok: #3ccf8e;
+  --warn: #f2b54a;
+  --danger: #ff6b7a;
+  --info: #5cb8ff;
+
+  --radius-s: 6px;
+  --radius: 10px;
+  --radius-l: 14px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-s: 0 2px 8px rgba(0, 0, 0, 0.25);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --host-l: 68%;
+
+  /* Row tints: sync folders yellow, plain shares light blue, sync folders
+     downloaded once ("scarica soltanto") light red. */
+  --sync: #f5c84a;
+  --sync-strong: #ffcc1a;
+  --sync-ink: #2a2100;
+  --tint-sync: rgba(255, 204, 40, 0.10);
+  --tint-share: rgba(92, 184, 255, 0.075);
+  --tint-snap: rgba(255, 107, 122, 0.13);
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f3f5f9;
+    --bg-grad: radial-gradient(1200px 600px at 85% -10%, rgba(92, 120, 255, 0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(40, 200, 190, 0.08), transparent 60%);
+    --surface: #ffffff;
+    --surface-2: #f7f8fb;
+    --surface-3: #eef1f6;
+    --hover: rgba(20, 30, 60, 0.045);
+    --active: rgba(86, 116, 255, 0.12);
+    --border: rgba(20, 30, 60, 0.09);
+    --border-strong: rgba(20, 30, 60, 0.16);
+    --text: #161b26;
+    --text-2: #3c4558;
+    --text-dim: #6b7487;
+    --accent: #4a68f5;
+    --accent-strong: #3955e0;
+    --sync: #9a6f00;
+    --sync-strong: #ffc928;
+    --sync-ink: #3a2c00;
+    --tint-sync: rgba(255, 206, 40, 0.20);
+    --tint-share: rgba(70, 160, 255, 0.10);
+    --tint-snap: rgba(255, 90, 100, 0.14);
+    --accent-soft: rgba(74, 104, 245, 0.12);
+    --shadow: 0 10px 30px rgba(20, 30, 60, 0.14), 0 2px 6px rgba(20, 30, 60, 0.08);
+    --shadow-s: 0 2px 8px rgba(20, 30, 60, 0.08);
+    --host-l: 42%;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+  background-image: var(--bg-grad);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  user-select: none;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* Thin, unobtrusive scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(127, 137, 160, 0.25);
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(127, 137, 160, 0.45);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- shared primitives ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease), transform 0.08s;
+}
+.btn:hover {
+  background: var(--surface-3);
+  border-color: var(--border-strong);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.btn.primary {
+  background: var(--accent-strong);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(86, 116, 255, 0.35);
+}
+.btn.primary:hover {
+  background: var(--accent);
+}
+.btn.sync {
+  background: var(--sync-strong);
+  border-color: transparent;
+  color: var(--sync-ink);
+  font-weight: 600;
+}
+.btn.sync:hover {
+  background: var(--sync-strong);
+  filter: brightness(1.07);
+}
+.btn.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.btn.ghost:hover {
+  background: var(--hover);
+}
+.btn.danger {
+  color: var(--danger);
+}
+.btn.icon {
+  width: 32px;
+  padding: 0;
+  justify-content: center;
+}
+.btn.sm {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 12px;
+}
+.btn.icon.sm {
+  width: 26px;
+  padding: 0;
+}
+
+.input {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  user-select: text;
+}
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.dim {
+  color: var(--text-dim);
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-3);
+  color: var(--text-2);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.18s var(--ease);
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.pop-enter-active,
+.pop-leave-active {
+  transition: opacity 0.16s var(--ease), transform 0.16s var(--ease);
+}
+.pop-enter-from,
+.pop-leave-to {
+  opacity: 0;
+  transform: translateY(6px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,7 @@
+# If your working copy lives inside a cloud-synced folder or a path containing
+# spaces/dashes (which can break GNU windres preprocessing), set CARGO_TARGET_DIR
+# in your environment to a short local path outside the workspace.
+
+# Static CRT linking when building with the MSVC toolchain
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

@@ -1,0 +1,28 @@
+{
+  "name": "lan-file-share",
+  "private": true,
+  "version": "2.5.0",
+  "license": "MIT",
+  "description": "LAN File Share - portable P2P file sharing and folder sync for Windows LANs",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "app:dev": "tauri dev",
+    "app:build": "tauri build --no-bundle && node scripts/package-portable.mjs",
+    "package": "node scripts/package-portable.mjs",
+    "test": "cd src-tauri && cargo test"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0",
+    "@tauri-apps/plugin-dialog": "^2.0.0",
+    "vue": "^3.4.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
+    "@vitejs/plugin-vue": "^5.0.0",
+    "vite": "^5.0.0"
+  }
+}
